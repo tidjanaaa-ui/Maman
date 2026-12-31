@@ -132,34 +132,16 @@ export function SmallLettersGallery({ onOpenLetter }: SmallLettersGalleryProps) 
             <div className="my-5 h-px w-24 bg-[#C8A151]/55" aria-hidden="true" />
 
             <div className="grid grid-cols-1 items-start gap-8 sm:grid-cols-12">
-              {/* Reduced photograph neatly placed inside a miniature ivory cotton envelope pocket */}
-              <div className="flex flex-col items-center justify-center sm:col-span-5">
+              {/* Slipped photograph inside a soft cream frame pulled out of the envelope */}
+              <div className="flex flex-col items-center sm:col-span-5">
                 <button
                   type="button"
                   onClick={() => setPhotoPulled((v) => !v)}
-                  aria-expanded={photoPulled}
-                  aria-label={photoPulled ? 'Glisser la photo dans l’enveloppe' : 'Sortir la photo de l’enveloppe'}
-                  className={`perspective-1200 group relative block h-[154px] w-[206px] cursor-pointer rounded-[4px] transition-all duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B48B3C] ${
-                    photoPulled ? 'mt-20 sm:mt-24' : 'mt-2'
-                  }`}
+                  className="group relative w-full max-w-[230px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B48B3C]"
                 >
-                  {/* Emerald & gold liner back */}
                   <div
-                    className="absolute inset-0 overflow-hidden rounded-[4px] border border-[#B48B3C]/55 shadow-[0_14px_30px_rgba(29,23,18,0.24)]"
-                    style={{
-                      background: 'linear-gradient(155deg, #174436 0%, #0B2019 100%)',
-                    }}
-                  >
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-1 rounded-[3px] border border-[#D4AF63]/35"
-                    />
-                  </div>
-
-                  {/* Reduced portrait photo tucked inside the envelope pocket */}
-                  <div
-                    className={`absolute bottom-2.5 left-1/2 w-[96px] -translate-x-1/2 overflow-hidden rounded-[3px] border-[3px] border-[#FBF7EF] bg-[#FBF7EF] shadow-[0_10px_22px_rgba(0,0,0,0.34)] transition-all duration-500 ease-out ${
-                      photoPulled ? 'z-40 -translate-y-[84px] -rotate-1 scale-110' : 'z-10 translate-y-0 rotate-0 scale-100'
+                    className={`overflow-hidden rounded-[4px] border-4 border-[#FBF7EF] bg-[#FBF7EF] shadow-[0_18px_38px_rgba(29,23,18,0.28)] transition-transform duration-500 ease-out ${
+                      photoPulled ? '-rotate-1 scale-100' : 'rotate-1 scale-95'
                     }`}
                   >
                     <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#132E26]">
@@ -169,79 +151,11 @@ export function SmallLettersGallery({ onOpenLetter }: SmallLettersGalleryProps) 
                         referrerPolicy="no-referrer"
                         loading="lazy"
                         decoding="async"
-                        className={`h-full w-full object-cover ${
-                          selected.id === 'silence' ? 'object-[50%_24%]' : 'object-[50%_18%]'
-                        }`}
+                        className="h-full w-full object-cover object-top"
                       />
                     </div>
                   </div>
-
-                  {/* Front ivory cotton pocket folds */}
-                  <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-[4px]">
-                    <div
-                      className="paper-cotton absolute inset-0"
-                      style={{
-                        clipPath: 'polygon(0 0, 50% 56%, 0 100%)',
-                        backgroundImage: 'linear-gradient(115deg, #FBF7EF 0%, #ECE2CD 100%)',
-                      }}
-                    />
-                    <div
-                      className="paper-cotton absolute inset-0"
-                      style={{
-                        clipPath: 'polygon(100% 0, 50% 56%, 100% 100%)',
-                        backgroundImage: 'linear-gradient(245deg, #FBF7EF 0%, #E7DCC4 100%)',
-                      }}
-                    />
-                    <div
-                      className="paper-cotton absolute inset-0"
-                      style={{
-                        clipPath: 'polygon(0 100%, 50% 48%, 100% 100%)',
-                        backgroundImage: 'linear-gradient(180deg, #F8F2E5 0%, #E9DEC7 100%)',
-                      }}
-                    />
-                    <svg
-                      className="absolute inset-0 h-full w-full"
-                      viewBox="0 0 198 142"
-                      preserveAspectRatio="none"
-                      aria-hidden="true"
-                    >
-                      <polyline
-                        points="0,142 99,68 198,142"
-                        fill="none"
-                        stroke="rgba(180,139,60,0.45)"
-                        strokeWidth="1"
-                      />
-                    </svg>
-                  </div>
-
-                  {/* Top flap */}
-                  <div
-                    className="backface-hidden absolute inset-x-0 top-0 z-30 h-[55%] origin-top transition-transform duration-500 ease-out"
-                    style={{
-                      transform: photoPulled ? 'rotateX(170deg)' : 'rotateX(0deg)',
-                    }}
-                  >
-                    <div
-                      className="absolute inset-0 rounded-t-[4px]"
-                      style={{
-                        clipPath: 'polygon(0 0, 100% 0, 50% 100%)',
-                        background: 'linear-gradient(180deg, #FDF9F1 0%, #EDE3CE 100%)',
-                      }}
-                    />
-                  </div>
-
-                  {/* Small gold wax seal */}
-                  <div
-                    className={`wax-seal-gold absolute left-1/2 top-[52%] z-30 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition-opacity duration-300 ${
-                      photoPulled ? 'opacity-0' : 'opacity-100'
-                    }`}
-                  >
-                    <span className="font-display text-[9px] font-semibold text-[#4C3409]">✦</span>
-                  </div>
                 </button>
-                <p className="mt-2.5 text-center font-label text-[10.5px] tracking-[0.1em] text-[#7A613E]">
-                  {photoPulled ? 'Touche pour glisser la photo' : 'Touche l’enveloppe photo'}
-                </p>
               </div>
 
               {/* Letter prose */}

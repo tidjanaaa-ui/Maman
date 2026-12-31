@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Download, Mail, Menu, ScrollText, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
+import { Download, Mail, Menu, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
 import { ArrivalEnvelope } from './components/ArrivalEnvelope';
 import { BirthdaySurpriseModal } from './components/BirthdaySurpriseModal';
 import { Calendar2027 } from './components/Calendar2027';
@@ -241,7 +241,7 @@ export default function App() {
                     setSecretOpen(true);
                   }}
                   aria-label="Ouvrir le manuscrit secret"
-                  className="group relative block w-full cursor-pointer overflow-hidden rounded-[6px] border border-[#D4AF63]/55 bg-[#0C201A] text-left shadow-[0_32px_80px_rgba(0,0,0,0.62)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF63]"
+                  className="group relative block w-full cursor-pointer overflow-hidden rounded-[6px] border border-[#D4AF63]/45 bg-[#0C201A] text-left shadow-[0_32px_80px_rgba(0,0,0,0.62)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF63]"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden">
                     <img
@@ -254,12 +254,8 @@ export default function App() {
                     />
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#06110E]/88 via-[#06110E]/28 to-[#06110E]/18"
+                      className="absolute inset-0 bg-gradient-to-t from-[#06110E]/82 via-[#06110E]/20 to-transparent"
                     />
-                    {/* Clear visible golden seal icon medallion */}
-                    <div className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full wax-seal-gold ring-2 ring-[#FBF7EF]/35 transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">
-                      <ScrollText className="h-7 w-7 text-[#4A3107] sm:h-8 sm:w-8" strokeWidth={1.8} />
-                    </div>
                     <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
                       <p className="font-label text-[11px] tracking-[0.2em] text-[#F2D89B] uppercase">
                         Touche pour ouvrir

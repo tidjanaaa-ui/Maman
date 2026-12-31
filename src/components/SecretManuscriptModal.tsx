@@ -205,7 +205,7 @@ export function SecretManuscriptModal({
         {/* Harmonious small 3D cotton photo envelope lined in emerald and gold (no "Un souvenir" label) */}
         <div
           className={`relative z-10 mt-10 flex flex-col items-center transition-all duration-700 ease-out ${
-            photoOpen ? 'pt-32 sm:pt-36' : 'pt-0'
+            photoOpen ? 'pt-28 sm:pt-32' : 'pt-0'
           }`}
         >
           <button
@@ -213,7 +213,7 @@ export function SecretManuscriptModal({
             onClick={() => setPhotoOpen((v) => !v)}
             aria-expanded={photoOpen}
             aria-label={photoOpen ? 'Glisser la photographie dans son enveloppe' : 'Ouvrir l’enveloppe photographique'}
-            className="perspective-1200 group relative block h-[176px] w-[250px] cursor-pointer rounded-[5px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B48B3C] sm:h-[192px] sm:w-[280px]"
+            className="perspective-1200 group relative block h-[190px] w-[275px] cursor-pointer rounded-[5px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B48B3C] sm:h-[212px] sm:w-[320px]"
           >
             {/* Emerald & gold liner back */}
             <div
@@ -228,22 +228,20 @@ export function SecretManuscriptModal({
               />
             </div>
 
-            {/* Reduced photograph neatly seated inside the envelope (2nd attached photo: Maman & son fils) */}
+            {/* Rising photograph inside the envelope (2nd attached photo: Maman & son fils) */}
             <div
-              className={`absolute bottom-2.5 left-1/2 w-[118px] -translate-x-1/2 overflow-hidden rounded-[3px] border-[3px] border-[#FBF7EF] bg-[#FBF7EF] shadow-[0_12px_28px_rgba(0,0,0,0.38)] transition-all duration-700 ease-out sm:w-[132px] ${
-                photoOpen
-                  ? 'z-50 -translate-y-[128px] scale-110 sm:-translate-y-[142px]'
-                  : 'z-10 translate-y-0 scale-100'
+              className={`absolute inset-x-4 top-2 overflow-hidden rounded-[4px] border-4 border-[#FBF7EF] bg-[#FBF7EF] shadow-[0_18px_40px_rgba(0,0,0,0.45)] transition-all duration-700 ease-out ${
+                photoOpen ? 'z-50 -translate-y-28 scale-105 sm:-translate-y-32' : 'z-10 translate-y-2'
               }`}
             >
-              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#132E26]">
+              <div className="relative aspect-[3/4] w-full max-h-[260px] overflow-hidden bg-[#132E26]">
                 <img
                   src={MEDIA_ASSETS.souvenirPhoto}
                   alt="Maman et son fils souriants ensemble"
                   referrerPolicy="no-referrer"
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover object-[50%_18%]"
+                  className="h-full w-full object-cover object-top"
                 />
               </div>
             </div>
