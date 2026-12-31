@@ -1,0 +1,6 @@
+{
+  "name": "Hommage à Maman 2027",
+  "description": "Un hommage solennel et lumineux en français dédié à ma mère, la reine de ma vie, pour l’année 2027.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-serif-body: "EB Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-script: "Alex Brush", cursive;
+
+  --color-emerald-night: #06110E;
+  --color-emerald-deep: #0F231D;
+  --color-emerald-velvet: #132E26;
+  --color-ivory-linen: #FBF7EF;
+  --color-silk-warm: #F3ECDD;
+  --color-espresso-ink: #1D1712;
+  --color-gold-royal: #D4AF63;
+  --color-gold-luminous: #F2D89B;
+  --color-sandalwood: #A45247;
+}
+
+@layer base {
+  html {
+    background-color: #06110E;
+    color: #FBF7EF;
+    font-family: var(--font-serif-body);
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse 90% 60% at 50% -10%, rgba(212, 175, 99, 0.14), transparent 62%),
+      radial-gradient(ellipse 70% 50% at 15% 40%, rgba(15, 35, 29, 0.85), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 85% 65%, rgba(164, 82, 71, 0.08), transparent 60%),
+      linear-gradient(180deg, #06110E 0%, #0A1B16 32%, #0F231D 68%, #06110E 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-letter {
+  font-family: var(--font-serif-body);
+}
+
+.font-label {
+  font-family: var(--font-sans);
+}
+
+.font-signature {
+  font-family: var(--font-script);
+}
+
+/* Soft linen paper texture */
+.paper-linen {
+  background-color: #FBF7EF;
+  background-image:
+    radial-gradient(rgba(29, 23, 18, 0.025) 1px, transparent 0),
+    radial-gradient(rgba(212, 175, 99, 0.04) 1px, transparent 0),
+    linear-gradient(180deg, #FCF9F2 0%, #F7F0E2 55%, #F3ECDD 100%);
+  background-size: 28px 28px, 19px 19px, 100% 100%;
+  background-position: 0 0, 9px 11px, 0 0;
+}
+
+.paper-parchment {
+  background-color: #F6EFE0;
+  background-image:
+    radial-gradient(ellipse at top left, rgba(212, 175, 99, 0.16), transparent 55%),
+    radial-gradient(ellipse at bottom right, rgba(164, 82, 71, 0.1), transparent 58%),
+    linear-gradient(180deg, #FAF4E6 0%, #EFE4CC 100%);
+}
+
+/* Handmade cotton paper texture with subtle organic fibers */
+.paper-cotton {
+  background-color: #FAF5EB;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E"),
+    linear-gradient(150deg, #FDF9F1 0%, #F4ECDC 52%, #EAE0CA 100%);
+  background-size: 180px 180px, 100% 100%;
+}
+
+/* Rising blessings silky-smooth linear columns */
+@keyframes blessingRise {
+  0% {
+    transform: translate3d(0, 106vh, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.94;
+  }
+  88% {
+    opacity: 0.94;
+  }
+  100% {
+    transform: translate3d(0, -18vh, 0);
+    opacity: 0;
+  }
+}
+
+.blessing-item {
+  animation-name: blessingRise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+.blessings-mask {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+}
+
+/* Sculpted organic molten royal gold wax seal */
+.wax-seal-gold {
+  border-radius: 47% 53% 49% 51% / 52% 46% 54% 48%;
+  background:
+    radial-gradient(circle at 30% 24%, #FFF1C9 0%, #E7C472 22%, #C3933A 58%, #825D1A 88%, #5E410F 100%);
+  box-shadow:
+    0 12px 26px rgba(22, 16, 10, 0.5),
+    0 3px 6px rgba(22, 16, 10, 0.32),
+    inset 0 2px 4px rgba(255, 249, 226, 0.78),
+    inset 0 -4px 8px rgba(74, 48, 8, 0.65),
+    inset -3px 0 6px rgba(96, 65, 14, 0.35);
+}
+
+/* Subtle gold hairline sheen */
+.gold-rule {
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 99, 0.65) 50%, transparent 100%);
+}
+
+/* 3D perspective helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Drop cap styling for the main letter */
+.letter-dropcap::first-letter {
+  font-family: var(--font-display);
+  float: left;
+  font-size: 4.4rem;
+  line-height: 0.78;
+  font-weight: 600;
+  color: #B48B3C;
+  padding-right: 0.55rem;
+  padding-top: 0.35rem;
+  text-shadow: 0 2px 10px rgba(212, 175, 99, 0.25);
+}
+
+/* Floating gentle motion for gift light particles */
+@keyframes riseSpark {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx, 0px), -190px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.gift-spark {
+  animation: riseSpark var(--dur, 2.8s) ease-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blessing-item {
+    animation: none;
+    opacity: 0.85;
+  }
+  .gift-spark {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Royal velvet 3D box textures */
+.velvet-emerald {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(36, 94, 75, 0.55) 0%, transparent 55%),
+    linear-gradient(145deg, #163B30 0%, #0D261F 52%, #071712 100%);
+}
+
+.velvet-emerald-side {
+  background:
+    linear-gradient(180deg, #123128 0%, #0A1E18 65%, #05110D 100%);
+}
+
+.ribbon-champagne {
+  background: linear-gradient(
+    90deg,
+    #B0893E 0%,
+    #E7CA84 22%,
+    #FAECBF 50%,
+    #DFBA6C 76%,
+    #9C7631 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 252, 238, 0.6), inset 0 -1px 0 rgba(90, 62, 16, 0.45);
+}
+
+/* Exploding "Je t'aime" burst animations */
+@keyframes loveBurst {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(0.2) rotate(0deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px)), 0)
+      scale(var(--sc, 1)) rotate(var(--rot, 0deg));
+    opacity: 0;
+  }
+}
+
+.love-burst-particle {
+  animation: loveBurst 2.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes loveBannerPop {
+  0% {
+    transform: scale(0.45);
+    opacity: 0;
+  }
+  18% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  30% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  82% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.1);
+    opacity: 0;
+  }
+}
+
+.love-banner-pop {
+  animation: loveBannerPop 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .love-burst-particle {
+    animation: none;
+    opacity: 0;
+  }
+  .love-banner-pop {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+.ribbon-champagne-v {
+  background: linear-gradient(
+    180deg,
+    #B0893E 0%,
+    #E7CA84 22%,
+    #FAECBF 50%,
+    #DFBA6C 76%,
+    #9C7631 100%
+  );
+  box-shadow: inset 1px 0 0 rgba(255, 252, 238, 0.55), inset -1px 0 0 rgba(90, 62, 16, 0.4);
+}
